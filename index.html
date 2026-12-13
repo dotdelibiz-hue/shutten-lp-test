@@ -281,5 +281,6 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 </div>
 <script>document.querySelectorAll('[data-yk]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.track||'yk-track');t.scrollBy({left:(b.dataset.yk==='next'?1:-1)*t.clientWidth*0.8,behavior:'smooth'});});});</script>
+<script>(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('[data-yk]').forEach(function(x){x.addEventListener('click',function(){var t=document.getElementById(x.dataset.track||'yk-track');if(t)t._h=Date.now()+8000;});});['yk-track','yk-track2'].forEach(function(id,k){var t=document.getElementById(id);if(!t)return;['pointerdown','touchstart','wheel','keydown'].forEach(function(e){t.addEventListener(e,function(){t._h=Date.now()+8000;},{passive:true});});setInterval(function(){if(Date.now()<(t._h||0)||document.hidden)return;var r=t.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;var c=t.firstElementChild;if(!c)return;if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4){t.scrollTo({left:0,behavior:'smooth'});}else{t.scrollBy({left:c.getBoundingClientRect().width+12,behavior:'smooth'});}},3200+k*500);});})();</script>
 </body>
 </html>
