@@ -34,7 +34,7 @@ input:focus,textarea:focus{outline:3px solid #ffc533;outline-offset:1px}
 </header>
 
 <main style="max-width: 760px; margin: 0 auto; padding: clamp(12px, 3vw, 32px) 24px clamp(48px, 8vw, 88px)">
-<p style="line-height: 1.6"><span style="display: inline-block; background: #c4321a; color: #fffdf8; font-size: 12px; font-weight: 700; padding: 1px 14px; border-radius: 999px">主催者・デベロッパーの方へ</span></p>
+<p style="line-height: 1.6"><span style="display: inline-block; background: #c4321a; color: #fffdf8; font-size: 12px; font-weight: 700; padding: 1px 14px; border-radius: 999px">募集主様向け｜主催者・デベロッパー</span></p>
 <h1 style="margin-top: 8px; font-size: clamp(24px, 3.4vw, 36px); font-weight: 900; line-height: 1.5; letter-spacing: .04em">募集主様向けお問い合わせ</h1>
 <p style="margin-top: 8px; color: #3d3833">キッチンカー・屋台・物販のお店を呼びたい方は、こちらからご相談ください。場所と日程が決まっていなくても大丈夫です。</p>
 
@@ -76,6 +76,6 @@ input:focus,textarea:focus{outline:3px solid #ffc533;outline-offset:1px}
 </footer>
 
 </div>
-<script>document.querySelectorAll('[data-yk]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('yk-track');t.scrollBy({left:(b.dataset.yk==='next'?1:-1)*t.clientWidth*0.8,behavior:'smooth'});});});</script>
+<script>document.querySelectorAll('[data-yk]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.track||'yk-track');t.scrollBy({left:(b.dataset.yk==='next'?1:-1)*t.clientWidth*0.8,behavior:'smooth'});});});</script>
 </body>
 </html>
