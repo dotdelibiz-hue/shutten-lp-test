@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""モビグル（stalls.pavilitas.co.jp）のSEO・計測タグを全ページに入れ直す。何度実行しても同じ結果になる。
+"""旅マル（stalls.pavilitas.co.jp）のSEO・計測タグを全ページに入れ直す。何度実行しても同じ結果になる。
 ページを作り直したり上書きしたら、push 前に `python3 tools/seo.py` を実行すること（README参照）。
 入れるもの：og:image・og:site_name・twitter:card、構造化データ（Organization/WebSite、Blog、BreadcrumbList、Articleの補強）、
 Clarity（ヒートマップ）、PV計測ビーコン、sitemap.xml の lastmod。"""
@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://stalls.pavilitas.co.jp"
-SITE = "モビグル"
-MAG = "モビグル マガジン"
+SITE = "旅マル"
+MAG = "旅マル マガジン"
 START, END = "<!--seo:start-->", "<!--seo:end-->"
 CLARITY = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zttn0llmme");</script>'
 BEACON = '<script>try{if(!document.prerendering&&navigator.sendBeacon)navigator.sendBeacon("https://dotdeli-eigyo-site.dotdeli-biz.workers.dev/api/pv-beacon",JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>'
