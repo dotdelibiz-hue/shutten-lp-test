@@ -47,7 +47,7 @@ def build(rel, html):
     if not has(html, "twitter:card"): tags.append('<meta name="twitter:card" content="summary_large_image">')
     if rel == "index.html":
         tags.append('<meta name="msvalidate.01" content="6F8417B049B018D7557E5DEDEE4107AC">')  # Bing Webmaster Tools の所有確認
-        tags.append(ld({"@type": "WebSite", "name": SITE, "url": BASE + "/", "inLanguage": "ja", "publisher": ORG}))
+        tags.append(ld({"@type": "WebSite", "name": SITE, "alternateName": "旅するマルシェ", "url": BASE + "/", "inLanguage": "ja", "publisher": ORG}))
         tags.append(ld({**ORG, "@type": "Organization", "brand": {"@type": "Brand", "name": SITE},
                         "sameAs": ["https://www.instagram.com/kitchencar_yatai_grandprix", "https://x.com/foodtruck_stal"]}))
     elif rel == "column/index.html":
