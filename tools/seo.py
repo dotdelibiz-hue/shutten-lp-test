@@ -11,7 +11,7 @@ BASE = "https://stalls.pavilitas.co.jp"
 SITE = "モビグル"
 MAG = "モビグル マガジン"
 START, END = "<!--seo:start-->", "<!--seo:end-->"
-CLARITY = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zttn0llmme");</script>'
+CLARITY = '<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zuk0atuu65");</script>'
 BEACON = '<script>try{if(!document.prerendering&&navigator.sendBeacon)navigator.sendBeacon("https://dotdeli-eigyo-site.dotdeli-biz.workers.dev/api/pv-beacon",JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script>'
 ORG = {"@type": "Organization", "name": "Pavilitas株式会社", "url": "https://pavilitas.co.jp/"}
 
