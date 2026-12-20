@@ -58,6 +58,9 @@ def build(rel, html):
         tags.append(crumbs([(SITE, BASE + "/"), ("マガジン", BASE + "/column/"), (h, url)]))
     elif rel == "contact.html":
         tags.append(crumbs([(SITE, BASE + "/"), ("お問い合わせ", url)]))
+    if rel.startswith("column/") and rel != "column/index.html" and '<article class="post">' in html:
+        # 記事のファーストビュー整理：タイトル文字だけのアイキャッチは出さず、開いてすぐ本文へ（og:image・構造化データには残る）
+        tags.append('<style>article.post>.cv{display:none}article.post>h1{margin-bottom:.6em}</style>')
     tags.append(CLARITY)
     tags.append(BEACON)
     return START + "".join(tags) + END
