@@ -56,6 +56,8 @@ def build(rel, html):
     elif rel.startswith("column/"):
         h = re.sub(r"｜.*$", "", title)
         tags.append(crumbs([(SITE, BASE + "/"), ("マガジン", BASE + "/column/"), (h, url)]))
+    elif rel == "kitchencar/index.html":
+        tags.append(crumbs([(SITE, BASE + "/"), ("キッチンカーの種類", url)]))
     elif rel == "contact.html":
         tags.append(crumbs([(SITE, BASE + "/"), ("お問い合わせ", url)]))
     if rel.startswith("column/") and rel != "column/index.html" and '<article class="post">' in html:
