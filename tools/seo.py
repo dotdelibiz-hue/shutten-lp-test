@@ -49,7 +49,7 @@ def build(rel, html):
         tags.append('<meta name="msvalidate.01" content="6F8417B049B018D7557E5DEDEE4107AC">')  # Bing Webmaster Tools の所有確認
         tags.append(ld({"@type": "WebSite", "name": SITE, "alternateName": "旅するマルシェ", "url": BASE + "/", "inLanguage": "ja", "publisher": ORG}))
         tags.append(ld({**ORG, "@type": "Organization", "brand": {"@type": "Brand", "name": SITE},
-                        "sameAs": ["https://www.instagram.com/foodtruck.marche.kanagawa/", "https://www.instagram.com/kitchencar_yatai_grandprix", "https://x.com/foodtruck_stal"]}))
+                        "sameAs": ["https://www.instagram.com/foodtruck.marche/", "https://www.instagram.com/kitchencar_yatai_grandprix", "https://x.com/foodtruck_stal"]}))
     elif rel == "column/index.html":
         tags.append(ld({"@type": "Blog", "name": MAG, "url": BASE + "/column/", "inLanguage": "ja", "publisher": ORG}))
         tags.append(crumbs([(SITE, BASE + "/"), ("マガジン", BASE + "/column/")]))
