@@ -40,7 +40,7 @@ def build(rel, html):
         m = re.search(r'class="cv"[^>]*url\(\.\./img/([^)]+)\)', html)
         img = BASE + "/img/" + m.group(1) if m else ""
     if not img:
-        img = BASE + "/img/truck.jpg"
+        img = BASE + "/img/ogp.jpg"
     if not has(html, "og:image"): tags.append(f'<meta property="og:image" content="{img}">')
     if not has(html, "og:site_name"): tags.append(f'<meta property="og:site_name" content="{SITE}">')
     if not has(html, "og:locale"): tags.append('<meta property="og:locale" content="ja_JP">')
