@@ -85,9 +85,7 @@ def card(c, up, lazy=True):
     no = CARS.index(c) + 1
     words = " ".join([c["name"], c["sub"], c["genre"], c["body"], c["size"], c["base"], c["model"]] + [m[1] for m in c["dishes"]] + c["also"]).lower()
     ld_ = ' loading="lazy"' if lazy else ""
-    foods = "".join(f'<img src="{up}img/zk-{c["id"]}-{n}-s.webp" alt="" width="240" height="240" loading="lazy">' for n in nums(c)[:3])
-    foods = f'<span class="fd">{foods}</span>' if len(nums(c)) > 1 else ""
-    return f"""<li class="card" style="--c:{c["c"]}" data-kind="{E(" ".join(c["kind"]))}" data-size="{"キッチンカー" if iscar(c) else "屋台・物販"}" data-base="{c["base"]}" data-words="{E(words)}"><a href="{up}kitchencar/{c["id"]}/"><span class="cp"><span class="aw"></span><img src="{up}img/zk-{c["id"]}-s.webp" alt="{E(c["genre"])}の{"キッチンカー" if iscar(c) else "屋台"} {E(c["name"])}" width="560" height="420"{ld_} style="view-transition-name:zk-{c["id"]}"></span>{foods}<span class="no">No.{no:02d}</span><b>{E(c["name"])}</b><span class="gn">{E(c["genre"])}</span><span class="sz">{c["base"]}・{c["size"]}</span></a>{pick(c)}</li>"""
+    return f"""<li class="card" style="--c:{c["c"]}" data-kind="{E(" ".join(c["kind"]))}" data-size="{"キッチンカー" if iscar(c) else "屋台・物販"}" data-base="{c["base"]}" data-words="{E(words)}"><a href="{up}kitchencar/{c["id"]}/"><span class="cp"><span class="aw"></span><img src="{up}img/zk-{c["id"]}-s.webp" alt="{E(c["genre"])}の{"キッチンカー" if iscar(c) else "屋台"} {E(c["name"])}" width="560" height="420"{ld_} style="view-transition-name:zk-{c["id"]}"></span><span class="no">No.{no:02d}</span><b>{E(c["name"])}</b><span class="gn">{E(c["genre"])}</span><span class="sz">{c["base"]}・{c["size"]}</span></a>{pick(c)}</li>"""
 
 
 def dim_of(c):
