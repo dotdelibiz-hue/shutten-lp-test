@@ -22,7 +22,7 @@ E = html.escape
 
 src = (ROOT / "column/kitchencar-5000.html").read_text(encoding="utf-8")
 ICON = re.search(r'<link rel="icon"[^>]*>', src).group(0)
-FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
 GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5C8WQFP3G"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-K5C8WQFP3G");</script>'
 ORG = {"@type": "Organization", "name": "Pavilitas株式会社", "url": "https://pavilitas.co.jp/"}
 
@@ -268,7 +268,7 @@ def index():
     bars = "".join(f'<li><button type="button" data-d="{k}" aria-pressed="false"><b>{kz["dishes"][k]}</b><i style="--v:{kz["m"][0][k][-1] / top:.3f}"></i><span>{kz["m"][0][k][-1]}</span></button></li>' for k in order)
     forms = "".join(f'<button type="button" class="pill" data-t="{k}" aria-pressed="{"false" if k else "true"}">{a}</button>' for k, a in enumerate(kz["forms"]))
     areas = '<button type="button" class="pill" data-a="-1" aria-pressed="true">全国</button>' + "".join(f'<button type="button" class="pill" data-a="{k}" aria-pressed="false">{a}</button>' for k, a in enumerate(kz["areas"]))
-    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><nav class="crumb" aria-label="現在地"><a href="../">旅マル</a></nav><h1>キッチンカーと<br>屋台の図鑑</h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["n"]}</b>店から品目で探せます</span></p></div><div class="mos">{mos}</div></div><i class="awn" aria-hidden="true"></i></div>
+    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><nav class="crumb" aria-label="現在地"><a href="../">旅マル</a></nav><h1><img src="../img/zukan-title.svg" alt="キッチンカーと屋台の図鑑" width="600" height="302" fetchpriority="high"></h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["n"]}</b>店から品目で探せます</span></p></div><div class="mos">{mos}</div></div><i class="awn" aria-hidden="true"></i></div>
 <div class="w hub">
 <section><h2>ほしいものから選ぶ</h2><div class="tiles">{tiles}</div></section>
 <div class="flt" role="search"><input type="search" id="q" placeholder="料理や店の名前" aria-label="図鑑の中を探す"><select id="base" aria-label="拠点の都県"><option value="">拠点：全国</option>{bases}</select><div class="pills">{sizes}</div></div>
