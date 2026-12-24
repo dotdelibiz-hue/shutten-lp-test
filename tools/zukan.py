@@ -76,6 +76,11 @@ def iscar(c):
     return c["size"] != "屋台"
 
 
+def form(c):
+    """出店の形。物販のお店は屋台と分ける。"""
+    return "物販・体験" if c["kind"][0] == "物販" else "キッチンカー" if iscar(c) else "屋台"
+
+
 def nums(c):
     """料理と車の写真番号（車の全体写真 0 を除く）。"""
     return [d[0] for d in c["dishes"] if d[0]] + [x[0] for x in c["shots"]]
@@ -85,7 +90,7 @@ def card(c, up, lazy=True):
     no = CARS.index(c) + 1
     words = " ".join([c["name"], c["sub"], c["genre"], c["body"], c["size"], c["base"], c["model"]] + [m[1] for m in c["dishes"]] + c["also"]).lower()
     ld_ = ' loading="lazy"' if lazy else ""
-    return f"""<li class="card" style="--c:{c["c"]}" data-kind="{E(" ".join(c["kind"]))}" data-size="{"キッチンカー" if iscar(c) else "屋台・物販"}" data-base="{c["base"]}" data-words="{E(words)}"><a href="{up}kitchencar/{c["id"]}/"><span class="cp"><span class="aw"></span><img src="{up}img/zk-{c["id"]}-s.webp" alt="{E(c["genre"])}の{"キッチンカー" if iscar(c) else "屋台"} {E(c["name"])}" width="560" height="420"{ld_} style="view-transition-name:zk-{c["id"]}"></span><span class="no">No.{no:02d}</span><b>{E(c["name"])}</b><span class="gn">{E(c["genre"])}</span><span class="sz">{c["base"]}・{c["size"]}</span></a>{pick(c)}</li>"""
+    return f"""<li class="card" style="--c:{c["c"]}" data-kind="{E(" ".join(c["kind"]))}" data-size="{form(c)}" data-base="{c["base"]}" data-words="{E(words)}"><a href="{up}kitchencar/{c["id"]}/"><span class="cp"><span class="aw"></span><img src="{up}img/zk-{c["id"]}-s.webp" alt="{E(c["genre"])}の{"キッチンカー" if iscar(c) else "屋台"} {E(c["name"])}" width="560" height="420"{ld_} style="view-transition-name:zk-{c["id"]}"></span><span class="no">No.{no:02d}</span><b>{E(c["name"])}</b><span class="gn">{E(c["genre"])}</span><span class="sz">{c["base"]}・{c["size"]}</span></a>{pick(c)}</li>"""
 
 
 def dim_of(c):
@@ -171,7 +176,7 @@ def detail(c):
     up, cid, g0, nm = "../../", c["id"], c["genre"], c["name"]
     url = f"{BASE}/kitchencar/{cid}/"
     kc, play, free = iscar(c), "遊び" in c["kind"], c.get("free")
-    title = f"{full(c)}｜{g0}の{'キッチンカー' if kc else '屋台'}"
+    title = f"{full(c)}｜{g0}の{'物販' if c['kind'][0] == '物販' else 'キッチンカー' if kc else '屋台'}"
     items = "・".join(m[1] for m in c["dishes"][:3])
     desc = f'{c["lead"]}{items}などを写真で紹介。拠点は{c["base"]}です。イベントや施設に呼びたい方の相談を受け付けています。'
     w, h = size_of(f"img/zk-{cid}.webp")
@@ -255,7 +260,7 @@ def index():
     head = ld({"@type": "CollectionPage", "name": title, "description": desc, "url": url, "inLanguage": "ja", "datePublished": TODAY, "dateModified": TODAY, "publisher": ORG,
                "mainEntity": {"@type": "ItemList", "numberOfItems": N, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": full(c), "url": f'{url}{c["id"]}/'} for i, c in enumerate(CARS)]}})
     head += ld({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
-    sizes = "".join(f'<button type="button" class="pill" data-f="size" data-v="{k}" aria-pressed="false">{k}</button>' for k in ["キッチンカー", "屋台・物販"])
+    sizes = "".join(f'<button type="button" class="pill" data-f="size" data-v="{k}" aria-pressed="false">{k}</button>' for k in ["キッチンカー", "屋台", "物販・体験"])
     bases = "".join(f"<option>{b}</option>" for b in KAZU["areas"] + ["新潟", "熊本"] if any(c["base"] == b for c in CARS))
     cards = "".join(card(c, "../", lazy=i > 2) for i, c in enumerate(CARS))
     tiles = "".join(f'<button type="button" data-q="{q}" aria-pressed="false"><img src="../img/zk-{a}-s.webp" alt="" width="240" height="240"><b>{t}</b></button>' for t, a, q in TILES)
@@ -266,7 +271,7 @@ def index():
     bars = "".join(f'<li><button type="button" data-d="{k}" aria-pressed="false"><b>{kz["dishes"][k]}</b><i style="--v:{kz["m"][0][k][-1] / top:.3f}"></i><span>{kz["m"][0][k][-1]}</span></button></li>' for k in order)
     forms = "".join(f'<button type="button" class="pill" data-t="{k}" aria-pressed="{"false" if k else "true"}">{a}</button>' for k, a in enumerate(kz["forms"]))
     areas = '<button type="button" class="pill" data-a="-1" aria-pressed="true">全国</button>' + "".join(f'<button type="button" class="pill" data-a="{k}" aria-pressed="false">{a}</button>' for k, a in enumerate(kz["areas"]))
-    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><h1><img src="../img/zukan-title.svg" alt="キッチンカーと屋台の図鑑" width="600" height="302" fetchpriority="high"></h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["n"]}</b>店から品目で探せます</span></p></div><div class="mos">{mos}</div></div><i class="awn" aria-hidden="true"></i></div>
+    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><h1><img src="../img/zukan-title.svg" alt="キッチンカーと屋台の図鑑" width="600" height="402" fetchpriority="high"></h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["n"]}</b>店から品目で探せます</span></p></div><div class="mos">{mos}</div></div><i class="awn" aria-hidden="true"></i></div>
 <div class="w hub">
 <section><h2>ほしいものから選ぶ</h2><div class="tiles">{tiles}</div></section>
 <div class="flt" role="search"><input type="search" id="q" placeholder="料理や店の名前" aria-label="図鑑の中を探す"><select id="base" aria-label="拠点の都県"><option value="">拠点：全国</option>{bases}</select><div class="pills">{sizes}</div></div>
