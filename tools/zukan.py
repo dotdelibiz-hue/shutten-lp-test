@@ -276,7 +276,7 @@ def index():
 <section class="kz" id="kazu"><div class="w"><h2>登録{kz["n"]}店から地域と品目で探す</h2><p>図鑑に載っていないお店も呼べます。飲食も物販も縁日もまとめて数えています。</p>
 <div class="pills" role="group" aria-label="出店の形">{forms}</div>
 <div class="pills" role="group" aria-label="地域">{areas}</div>
-<div class="kg"><div><ul class="bars">{bars}</ul><button type="button" class="pill mb" id="mb">品目をすべて見る</button></div><div class="kr" aria-live="polite"><p id="kt">全国のお店</p><p class="kn"><b id="kn">{kz["n"]}</b>店</p><a class="call" id="kl" href="../contact.html">この条件で相談する</a><p class="cap">{kz["asof"]}の登録数。1店がいくつもの品を出すので品目ごとの数を足すと全体より多くなります。</p></div></div></div></section>
+<div class="kg"><div><ul class="bars">{bars}</ul><button type="button" class="pill mb" id="mb">品目をすべて見る</button></div><div class="kr" aria-live="polite"><p id="kt">全国のお店</p><p class="kn"><b id="kn">{kz["n"]}</b>店</p><a class="call" id="kl" href="../contact.html">この条件で相談する</a><p class="cap">{kz["asof"]}の登録数</p></div></div></div></section>
 <div class="w"><section class="faq"><h2>よくある質問</h2>
 {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)}</section></div></main>
 <script type="application/json" id="kd">{json.dumps({k: kz[k] for k in ("areas", "all", "dishes", "forms", "m")}, ensure_ascii=False, separators=(",", ":"))}</script>
