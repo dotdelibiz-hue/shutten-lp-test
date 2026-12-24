@@ -31,24 +31,51 @@ def tile(color, w=3.2):
 
 
 def css():
-    a = f".zk,.zk-bg{{--pi:{tile('#1e1b18')};--pw:{tile('#fffdf8')};--pb:{tile('#d9a441')}}}"
-    return a + """
-.zk{position:relative;isolation:isolate}.zk::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pb) 0 0/340px;opacity:.22}
-.top0,.plate,.band,.last,.kz{position:relative;isolation:isolate}
-.top0::before,.plate::before,.band::before,.last::before,.kz::before,.top0::after,.plate::after,.band::after,.last::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.top0::before{background:var(--pi) 40px -30px/330px;opacity:.15}
-.plate::before,.band::before,.last::before{background:var(--pi) 0 0/310px;opacity:.15}
-.dk .plate::before,.dk .band::before,.dk .last::before{background-image:var(--pw);opacity:.2}
-.kz::before{background:var(--pw) 0 0/360px;opacity:.11}
-.top0::after{background:repeating-conic-gradient(from 4deg at 30% 118%,#fff5 0 7deg,#fff0 7deg 14deg);z-index:-2}
-.plate::after,.band::after,.last::after{background:repeating-conic-gradient(from 4deg at 12% 112%,#ffffff2b 0 7deg,#fff0 7deg 14deg);z-index:-2}
-.dk .plate::after,.dk .band::after,.dk .last::after{background:repeating-conic-gradient(from 4deg at 12% 112%,#ffffff14 0 7deg,#fff0 7deg 14deg)}
-.top0{border-bottom:0;margin-bottom:24px}.intro.solo{grid-template-columns:1fr}.mb{display:none}.fd:has(img:nth-child(2):last-child){grid-template-columns:1fr 1fr}.fd:has(img:nth-child(2):last-child) img{aspect-ratio:3/2}.card>a:not(:has(.fd)) .cp img{aspect-ratio:.925}
-.awn{position:absolute;left:0;right:0;bottom:-24px;height:24px;background:radial-gradient(circle at 18px 6px,#c4321a 17px,#0000 17.5px) 0 0/72px 24px,radial-gradient(circle at 54px 6px,#fffdf8 17px,#0000 17.5px) 0 0/72px 24px;border-top:2px solid #1e1b18}
-.band::before{background-position:120px 40px}
-.intro .tx{background:#fffdf8;border:1.5px solid #1e1b18;border-radius:18px;padding:22px 20px 6px;box-shadow:6px 6px 0 var(--c)}
-.intro .tx p:last-child{margin-bottom:1em}
-@media(min-width:960px){.tiles:has(button:nth-child(11)){grid-template-columns:repeat(6,1fr)}.tiles:has(button:nth-child(13)){grid-template-columns:repeat(7,1fr);gap:18px 12px}}@media(min-width:760px){.intro .tx{padding:36px 38px 20px}}
-@media(max-width:639px){.bars:not(.all) li:nth-child(n+7){display:none}.mb{display:block;margin:12px 0 0}.bars.all+.mb{display:none}.flt{grid-template-columns:1fr auto auto;gap:8px;margin-top:18px}.flt input{grid-column:1/-1}.flt .pills{display:contents}.flt .pill{padding:0 11px}.top0 .w{gap:14px;padding-top:14px;padding-bottom:16px}.top0 .crumb{display:none}.tt h1{font-size:clamp(38px,11.2vw,50px);margin-bottom:6px}.tt .ld{font-size:14.5px;line-height:1.65;margin:0}.tt .big{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px;font-size:13.5px}.tt .big br{display:none}.tt .big b{font-size:25px}
-.mos{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;height:210px}.mos a:first-child{grid-column:1;grid-row:1/3}.mos a:nth-child(n+2){grid-column:2}.mos a:nth-child(n+4){display:none}.mos img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}}
+    # 絵柄は文字の後ろに敷かない。広い画面の左右の余白だけに出す
+    return f".zk{{--pb:{tile('#d9a441')}}}" + """
+.zk,.zk .card,.zk .mos a,.zk .hero,.zk [style*="--c"]{--c:#c4321a!important}
+.zk{position:relative;isolation:isolate;font-weight:500;--ln:#e6dfd2;--ye:#fff3cf}
+.zk .cap,.top .tg,.card .no,.card .sz,.film span,.own{color:#4a443d}
+.zk .aw{border-bottom:0}
+.zk .card>a,.zk .also li,.intro .tx,.sig{border:1px solid var(--ln)}
+.zk .card>a{box-shadow:0 2px 10px #1e1b180d}
+.zk .card .gn{color:#1e1b18}
+.more,.info,.log{border-top-color:var(--ln)}
+.flt input,.flt select{border:1.5px solid #cfc5b3}.flt .pill{border-color:#cfc5b3}
+.pick{border-color:#c4321a}
+/* 一覧の最初の画面 */
+.top0{position:relative;isolation:isolate;border-bottom:0;margin-bottom:24px}
+.top0::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:repeating-conic-gradient(from 4deg at 30% 118%,#ffffff2e 0 7deg,#fff0 7deg 14deg)}
+.awn{position:absolute;left:0;right:0;bottom:-24px;height:24px;background:radial-gradient(circle at 18px 6px,#c4321a 17px,#0000 17.5px) 0 0/72px 24px,radial-gradient(circle at 54px 6px,#fffdf8 17px,#0000 17.5px) 0 0/72px 24px}
+.tt h1{line-height:0}.tt h1 img{display:block;width:100%;max-width:470px;height:auto}
+/* お店のページ */
+.zk .hero{background:var(--ye);border-bottom:0}
+.zk .hero,.zk .band,.zk .last,.zk .sig{color:#1e1b18!important}
+.zk .call,.zk .hero .call,.zk .last .call,.kr .call{background:#c4321a!important;color:#fffdf8!important}
+.fact dt{color:#4a443d;opacity:1}.zk .crumb{opacity:1;color:#4a443d}
+.zk .band{background:var(--ye)}
+.look>div{background:#fffdf8;border-radius:16px;padding:18px 18px 20px}
+.zk .fit{border-top:0;margin-top:18px;padding-top:0}
+.zk .last{background:#ffc533}
+.zk .sig{background:#fffdf8}.sig h3{font-size:clamp(23px,3.4vw,38px)}
+.intro .tx{background:#fffdf8;border-radius:18px;padding:22px 20px 6px}
+.intro .tx p:last-child{margin-bottom:1em}.intro.solo{grid-template-columns:1fr}
+.intro.solo .tx p{max-width:44em}
+/* 品目で探す */
+.zk .kz{background:var(--ye);color:#1e1b18}
+.kz .pill{border-color:#cfc5b3;background:#fffdf8;color:#1e1b18}
+.kz .pill[aria-pressed=true]{background:#1e1b18;border-color:#1e1b18;color:#fffdf8}
+.bars i{background:#f0a91e}.bars [aria-pressed=true]{background:#fffdf8;color:#c4321a}.bars [aria-pressed=true] i{background:#c4321a}
+.kr .kn b{color:#c4321a}.kr .cap{color:#4a443d}
+.mb{display:none}
+.card .cp img{aspect-ratio:3/2}
+@media(min-width:960px){.zk .grid{grid-template-columns:repeat(4,1fr);gap:22px 16px}.card b{font-size:18px}}
+@media(min-width:960px){.tiles:has(button:nth-child(11)){grid-template-columns:repeat(6,1fr)}.tiles:has(button:nth-child(13)){grid-template-columns:repeat(7,1fr);gap:18px 12px}
+.hero .ph{border-left:0}}
+@media(min-width:1240px){.zk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pb) 0 0/340px;opacity:.3;-webkit-mask:linear-gradient(90deg,#000 0,#000 calc(50% - 600px),#0000 calc(50% - 550px),#0000 calc(50% + 550px),#000 calc(50% + 600px));mask:linear-gradient(90deg,#000 0,#000 calc(50% - 600px),#0000 calc(50% - 550px),#0000 calc(50% + 550px),#000 calc(50% + 600px))}}
+@media(min-width:760px){.intro .tx{padding:36px 38px 20px}.look>div{padding:26px 28px 28px}}
+@media(min-width:640px) and (max-width:959px){.top0 .w{grid-template-columns:1fr 1.15fr;align-items:center}.mos{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;height:330px}.mos a:first-child{grid-column:1;grid-row:1/3}.mos a:nth-child(n+2){grid-column:2}.mos a:nth-child(n+4){display:none}.mos img{position:absolute;inset:0;aspect-ratio:auto}}
+@media(max-width:639px){.grid{gap:10px}.bars:not(.all) li:nth-child(n+7){display:none}.mb{display:block;margin:12px 0 0}.bars.all+.mb{display:none}.flt{grid-template-columns:1fr auto auto;gap:8px;margin-top:18px}.flt input{grid-column:1/-1}.flt .pills{display:contents}.flt .pill{padding:0 11px}.top0 .w{gap:14px;padding-top:14px;padding-bottom:16px}.top0 .crumb{display:none}.tt h1{margin:0 0 10px}.tt h1 img{max-width:300px;margin:0 auto}.tt .ld{font-size:15px;line-height:1.65;margin:0}.tt .big{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:8px;font-size:13.5px}.tt .big br{display:none}.tt .big b{font-size:25px}
+.card .gn{font-size:13px;letter-spacing:-.01em}.card .no,.card .sz{font-size:12.5px}
+.mos{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;height:180px}.mos a:first-child{grid-column:1;grid-row:1/3}.mos a:nth-child(n+2){grid-column:2}.mos a:nth-child(n+4){display:none}.mos img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}}
 """

@@ -22,7 +22,7 @@ E = html.escape
 
 src = (ROOT / "column/kitchencar-5000.html").read_text(encoding="utf-8")
 ICON = re.search(r'<link rel="icon"[^>]*>', src).group(0)
-FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
 GA = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5C8WQFP3G"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-K5C8WQFP3G");</script>'
 ORG = {"@type": "Organization", "name": "Pavilitas株式会社", "url": "https://pavilitas.co.jp/"}
 
@@ -85,9 +85,7 @@ def card(c, up, lazy=True):
     no = CARS.index(c) + 1
     words = " ".join([c["name"], c["sub"], c["genre"], c["body"], c["size"], c["base"], c["model"]] + [m[1] for m in c["dishes"]] + c["also"]).lower()
     ld_ = ' loading="lazy"' if lazy else ""
-    foods = "".join(f'<img src="{up}img/zk-{c["id"]}-{n}-s.webp" alt="" width="240" height="240" loading="lazy">' for n in nums(c)[:3])
-    foods = f'<span class="fd">{foods}</span>' if len(nums(c)) > 1 else ""
-    return f"""<li class="card" style="--c:{c["c"]}" data-kind="{E(" ".join(c["kind"]))}" data-size="{"キッチンカー" if iscar(c) else "屋台・物販"}" data-base="{c["base"]}" data-words="{E(words)}"><a href="{up}kitchencar/{c["id"]}/"><span class="cp"><span class="aw"></span><img src="{up}img/zk-{c["id"]}-s.webp" alt="{E(c["genre"])}の{"キッチンカー" if iscar(c) else "屋台"} {E(c["name"])}" width="560" height="420"{ld_} style="view-transition-name:zk-{c["id"]}"></span>{foods}<span class="no">No.{no:02d}</span><b>{E(c["name"])}</b><span class="gn">{E(c["genre"])}</span><span class="sz">{c["base"]}・{c["size"]}</span></a>{pick(c)}</li>"""
+    return f"""<li class="card" style="--c:{c["c"]}" data-kind="{E(" ".join(c["kind"]))}" data-size="{"キッチンカー" if iscar(c) else "屋台・物販"}" data-base="{c["base"]}" data-words="{E(words)}"><a href="{up}kitchencar/{c["id"]}/"><span class="cp"><span class="aw"></span><img src="{up}img/zk-{c["id"]}-s.webp" alt="{E(c["genre"])}の{"キッチンカー" if iscar(c) else "屋台"} {E(c["name"])}" width="560" height="420"{ld_} style="view-transition-name:zk-{c["id"]}"></span><span class="no">No.{no:02d}</span><b>{E(c["name"])}</b><span class="gn">{E(c["genre"])}</span><span class="sz">{c["base"]}・{c["size"]}</span></a>{pick(c)}</li>"""
 
 
 def dim_of(c):
@@ -268,7 +266,7 @@ def index():
     bars = "".join(f'<li><button type="button" data-d="{k}" aria-pressed="false"><b>{kz["dishes"][k]}</b><i style="--v:{kz["m"][0][k][-1] / top:.3f}"></i><span>{kz["m"][0][k][-1]}</span></button></li>' for k in order)
     forms = "".join(f'<button type="button" class="pill" data-t="{k}" aria-pressed="{"false" if k else "true"}">{a}</button>' for k, a in enumerate(kz["forms"]))
     areas = '<button type="button" class="pill" data-a="-1" aria-pressed="true">全国</button>' + "".join(f'<button type="button" class="pill" data-a="{k}" aria-pressed="false">{a}</button>' for k, a in enumerate(kz["areas"]))
-    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><nav class="crumb" aria-label="現在地"><a href="../">旅マル</a></nav><h1>キッチンカーと<br>屋台の図鑑</h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["n"]}</b>店から品目で探せます</span></p></div><div class="mos">{mos}</div></div><i class="awn" aria-hidden="true"></i></div>
+    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><nav class="crumb" aria-label="現在地"><a href="../">旅マル</a></nav><h1><img src="../img/zukan-title.svg" alt="キッチンカーと屋台の図鑑" width="600" height="302" fetchpriority="high"></h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["n"]}</b>店から品目で探せます</span></p></div><div class="mos">{mos}</div></div><i class="awn" aria-hidden="true"></i></div>
 <div class="w hub">
 <section><h2>ほしいものから選ぶ</h2><div class="tiles">{tiles}</div></section>
 <div class="flt" role="search"><input type="search" id="q" placeholder="料理や店の名前" aria-label="図鑑の中を探す"><select id="base" aria-label="拠点の都県"><option value="">拠点：全国</option>{bases}</select><div class="pills">{sizes}</div></div>
@@ -278,7 +276,7 @@ def index():
 <section class="kz" id="kazu"><div class="w"><h2>登録{kz["n"]}店から地域と品目で探す</h2><p>図鑑に載っていないお店も呼べます。飲食も物販も縁日もまとめて数えています。</p>
 <div class="pills" role="group" aria-label="出店の形">{forms}</div>
 <div class="pills" role="group" aria-label="地域">{areas}</div>
-<div class="kg"><div><ul class="bars">{bars}</ul><button type="button" class="pill mb" id="mb">品目をすべて見る</button></div><div class="kr" aria-live="polite"><p id="kt">全国のお店</p><p class="kn"><b id="kn">{kz["n"]}</b>店</p><a class="call" id="kl" href="../contact.html">この条件で相談する</a><p class="cap">{kz["asof"]}の登録数。1店がいくつもの品を出すので品目ごとの数を足すと全体より多くなります。</p></div></div></div></section>
+<div class="kg"><div><ul class="bars">{bars}</ul><button type="button" class="pill mb" id="mb">品目をすべて見る</button></div><div class="kr" aria-live="polite"><p id="kt">全国のお店</p><p class="kn"><b id="kn">{kz["n"]}</b>店</p><a class="call" id="kl" href="../contact.html">この条件で相談する</a><p class="cap">{kz["asof"]}の登録数</p></div></div></div></section>
 <div class="w"><section class="faq"><h2>よくある質問</h2>
 {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)}</section></div></main>
 <script type="application/json" id="kd">{json.dumps({k: kz[k] for k in ("areas", "all", "dishes", "forms", "m")}, ensure_ascii=False, separators=(",", ":"))}</script>
