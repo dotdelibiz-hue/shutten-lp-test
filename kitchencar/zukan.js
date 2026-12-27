@@ -35,14 +35,15 @@ var g=d.getElementById("grid");if(!g)return;
 var f={size:""},q=d.getElementById("q"),bs=d.getElementById("base"),cards=[].slice.call(g.children),tile="";
 function norm(s){return s.toLowerCase().normalize("NFKC").replace(/[\u3041-\u3096]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)})}
 cards.forEach(function(c){c._w=norm(c.dataset.words)});
-function run(){var t=norm(q.value.trim()).split(/\s+/),any=tile?norm(tile).split("|"):null,n=0;
+var open=false,ga=d.getElementById("ga");ga.addEventListener("click",function(){open=true;run();cards[16].querySelector("a").focus({preventScroll:true})});
+function run(){var t=norm(q.value.trim()).split(/\s+/),any=tile?norm(tile).split("|"):null,n=0,all=!open&&!f.size&&!bs.value&&!t[0]&&!any&&cards.length>18;g.classList.toggle("cut",all);ga.hidden=!all;
   cards.forEach(function(c){var ok=(!f.size||c.dataset.size===f.size)&&(!bs.value||c.dataset.base===bs.value)&&t.every(function(x){return c._w.indexOf(x)>=0})&&(!any||any.some(function(x){return c._w.indexOf(x)>=0}));c.hidden=!ok;if(ok)n++});
   d.getElementById("cnt").textContent=n;d.getElementById("none").hidden=n>0}
 q.addEventListener("input",run);bs.addEventListener("change",run);
 d.querySelectorAll("[data-q]").forEach(function(b){b.addEventListener("click",function(){tile=tile===b.dataset.q?"":b.dataset.q;d.querySelectorAll("[data-q]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.q===tile)});run();if(tile)ev("zukan_dish",{dish:tile})})});
 d.querySelectorAll("[data-f]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.f,on=f[k]===b.dataset.v;f[k]=on?"":b.dataset.v;
   d.querySelectorAll('[data-f="'+k+'"]').forEach(function(x){x.setAttribute("aria-pressed",f[k]===x.dataset.v)});run()})});
-if(q.value||bs.value)run();
+run();
 var D=JSON.parse(d.getElementById("kd").textContent),ka=-1,kd=-1,kt=0,kn=d.getElementById("kn"),kl=d.getElementById("kl"),base0=kl.getAttribute("href"),last=D.areas.length;
 function kz(){var col=ka<0?last:ka,M=D.m[kt],mx=Math.max.apply(null,M.map(function(r){return r[col]}))||1,v=kd<0?D.all[kt][col]:M[kd][col];
   d.querySelectorAll("[data-d]").forEach(function(b){var k=+b.dataset.d,x=M[k][col];b.children[1].style.setProperty("--v",x/mx);b.children[2].textContent=x;b.setAttribute("aria-pressed",k===kd)});
