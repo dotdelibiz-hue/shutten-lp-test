@@ -1,7 +1,7 @@
 (function(){
 var K="tm_pick",d=document;
 var mb=d.getElementById("mb");if(mb)mb.onclick=function(){mb.previousElementSibling.classList.add("all")};
-function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return /^[a-z]+$/.test(x)}):[]}catch(e){return[]}}
+function get(){try{var a=JSON.parse(localStorage.getItem(K)||"[]");return Array.isArray(a)?a.filter(function(x){return /^[a-z0-9]+$/.test(x)}):[]}catch(e){return[]}}
 function set(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}}
 function ev(n,p){if(window.gtag)gtag("event",n,p||{})}
 var mem=get();
@@ -31,6 +31,15 @@ d.querySelectorAll(".one").forEach(function(o){
   x.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(n+1);if(e.key==="ArrowLeft")show(n-1)});
   var sx=0;x.addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX},{passive:true});x.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(n+(dx<0?1:-1))},{passive:true});
 });
+var sl=d.getElementById("sl");
+if(sl){var sw=sl.parentNode,tm=0,hold=false;
+  function step(v){var w=sl.children[2].offsetLeft-sl.children[0].offsetLeft,m=sl.scrollWidth-sl.clientWidth,c=sl.scrollLeft,k=v*w;
+    if(v>0&&c>=m-4)sl.scrollTo({left:0,behavior:"smooth"});else if(v<0&&c<=4)sl.scrollTo({left:m,behavior:"smooth"});else sl.scrollBy({left:k,behavior:"smooth"})}
+  function stop(){clearInterval(tm);tm=0}
+  sw.addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(b){stop();step(+b.dataset.s*2)}else if(e.target.closest("a"))ev("zukan_slide")});
+  ["pointerdown","touchstart","wheel","keydown","focusin"].forEach(function(n){sw.addEventListener(n,stop,{passive:true})});
+  sw.addEventListener("mouseenter",function(){hold=true});sw.addEventListener("mouseleave",function(){hold=false});
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(function(){if(!hold&&!d.hidden&&sl.getBoundingClientRect().bottom>0)step(1)},2800)}
 var g=d.getElementById("grid");if(!g)return;
 var f={size:""},q=d.getElementById("q"),bs=d.getElementById("base"),cards=[].slice.call(g.children),tile="";
 function norm(s){return s.toLowerCase().normalize("NFKC").replace(/[\u3041-\u3096]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+96)})}
