@@ -205,7 +205,7 @@ def detail(c):
     rows = [("内容" if play else "料理", E(g0)), ("拠点", c["base"]), ("車", E(c["model"]) + (f'（{E(c["body"])}）' if c["body"] else "")) if kc else ("出店の形", E(c["model"]))] + ([("大きさ", size)] if size else []) + ([("季節", "・".join(c["season"]))] if c["season"] else []) + [(r[0], f'<a href="{r[2]}" rel="noopener">{E(r[1])}</a>' if len(r) > 2 else E(r[1])) for r in c["info"]]
     info = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
     same = [r[2] for r in c["info"] if len(r) > 2]
-    head = ld({"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": "ja", "datePublished": TODAY, "dateModified": TODAY, "publisher": ORG, "primaryImageOfPage": {"@type": "ImageObject", "url": img, "width": w, "height": h},
+    head = ld({"@type": "WebPage", "name": title, "description": desc, "url": url, "inLanguage": "ja", "datePublished": c.get("date", TODAY), "dateModified": c.get("date", TODAY), "publisher": ORG, "primaryImageOfPage": {"@type": "ImageObject", "url": img, "width": w, "height": h},
                "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "旅マル", "item": BASE + "/"}, {"@type": "ListItem", "position": 2, "name": "キッチンカーと屋台の図鑑", "item": BASE + "/kitchencar/"}, {"@type": "ListItem", "position": 3, "name": nm}]},
                "mainEntity": {"@type": "LocalBusiness" if play else "FoodEstablishment", "name": nm, **({"alternateName": c["sub"]} if c["sub"] else {}), **({"sameAs": same} if same else {}), "description": c["lead"],
                               "image": [img] + [f"{BASE}/img/zk-{cid}-{d[0]}.webp" for d in ph], **({} if play else {"servesCuisine": g0.split("・"),
