@@ -186,16 +186,16 @@ def detail(c):
     gal = [(0, f'{c["body"]}で{g0}を売る{nm}' if kc and c["body"] else f'{nm}の{g0}')] + [(d[0], d[1]) for d in ph] + [(a, b) for a, b in c["shots"]]
     at = {n: k for k, (n, _) in enumerate(gal)}
     film = "".join(f"<li>{zoom(up, cid, n, alt, k)}<span>{E(alt)}</span></li>" for k, (n, alt) in enumerate(gal) if k)
-    first, rest = ph[0], ph[1:]
-    one = len(gal) < 3 and len(ph) == 1  # 写真が1枚だけのお店は、同じ写真をくり返さない
+    first, rest = (ph[0], ph[1:]) if ph else (None, [])
+    one = len(gal) < 3 and len(ph) < 2  # 写真が1枚だけのお店は、同じ写真をくり返さない
     pop = "" if one or c.get("nopop") else f'<span class="pop"><img src="{up}img/zk-{cid}-{first[0]}-s.webp" alt="" width="240" height="240"></span>'
-    fw = size_of(f"img/zk-{cid}-{first[0]}.webp")
-    sig = f'<div class="sig{" lo" if fw[0] < 760 else ""}">{zoom(up, cid, first[0], first[1], at[first[0]])}<div><h3>{E(first[1])}</h3><p>{E(first[2])}</p></div></div>'
+    fw = size_of(f"img/zk-{cid}-{first[0]}.webp") if first else 0
+    sig = "" if not first else f'<div class="sig{" lo" if fw[0] < 760 else ""}">{zoom(up, cid, first[0], first[1], at[first[0]])}<div><h3>{E(first[1])}</h3><p>{E(first[2])}</p></div></div>'
     dish = "".join(f"<li>{zoom(up, cid, n, a, at[n])}<h3>{E(a)}</h3><p>{E(b)}</p></li>" for n, a, b in rest)
     dish = f'<ul class="dish n{min(len(rest), 5)}{" full" if c.get("full") else ""}">{dish}</ul>' if rest else ""
     more = '<ul class="more">' + "".join(f"<li><b>{E(a)}</b><span>{E(b)}</span></li>" for _, a, b in more) + "</ul>" if more else ""
     also = f'<div class="also"><b>{"会場や季節に合わせて" if kc else "ほかにもあります"}</b><ul>' + "".join(f"<li>{E(a)}</li>" for a in c["also"]) + "</ul></div>" if c["also"] else ""
-    shot = c["shots"][0] if c["shots"] else [ph[-1][0], ph[-1][1]]
+    shot = c["shots"][0] if c["shots"] else [ph[-1][0], ph[-1][1]] if ph else gal[0]
     intro = "".join(f"<p>{E(t)}</p>" for t in c["intro"])
     look = "".join(f"<div><h3>{E(a)}</h3><p>{E(b)}</p></div>" for a, b in c["look"])
     ev = ""
