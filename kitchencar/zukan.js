@@ -53,12 +53,12 @@ d.querySelectorAll("[data-q]").forEach(function(b){b.addEventListener("click",fu
 d.querySelectorAll("[data-f]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.f,on=f[k]===b.dataset.v;f[k]=on?"":b.dataset.v;
   d.querySelectorAll('[data-f="'+k+'"]').forEach(function(x){x.setAttribute("aria-pressed",f[k]===x.dataset.v)});run()})});
 run();
-var D=JSON.parse(d.getElementById("kd").textContent),ka=-1,kd=-1,kt=0,kn=d.getElementById("kn"),kl=d.getElementById("kl"),base0=kl.getAttribute("href"),last=D.areas.length;
+var D=JSON.parse(d.getElementById("kd").textContent),ka=-1,kd=-1,kt=0,kn=d.getElementById("kn"),kl=d.getElementById("kl"),base0=kl.getAttribute("href"),last=D.areas.length,k0=[kn.textContent,d.getElementById("kc").textContent];
 function kz(){var col=ka<0?last:ka,M=D.m[kt],mx=Math.max.apply(null,M.map(function(r){return r[col]}))||1,v=kd<0?D.all[kt][col]:M[kd][col];
   d.querySelectorAll("[data-d]").forEach(function(b){var k=+b.dataset.d,x=M[k][col];b.children[1].style.setProperty("--v",x/mx);b.children[2].textContent=x;b.setAttribute("aria-pressed",k===kd)});
   d.querySelectorAll("[data-a]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.a===ka)});
   d.querySelectorAll("[data-t]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.t===kt)});
-  kn.textContent=v;d.getElementById("kt").textContent=(ka<0?"全国":D.areas[ka])+"の"+(kd<0?"":"「"+D.dishes[kd]+"」の")+(kt?D.forms[kt]:"お店");
+  var al=ka<0&&kd<0&&!kt;kn.textContent=al?k0[0]:v;d.getElementById("ku").textContent=al?"店以上":"店";d.getElementById("kc").textContent=al?k0[1]:"登録しているお店の数";d.getElementById("kt").textContent=(ka<0?"全国":D.areas[ka])+"の"+(kd<0?"":"「"+D.dishes[kd]+"」の")+(kt?D.forms[kt]:"お店");
   var p=[];if(ka>=0)p.push("area="+ka);if(kd>=0)p.push("dish="+kd);if(kt)p.push("form="+kt);kl.setAttribute("href",base0+(p.length?"?"+p.join("&"):""))}
 d.getElementById("kazu").addEventListener("click",function(e){var a=e.target.closest("[data-a]"),b=e.target.closest("[data-d]"),t=e.target.closest("[data-t]");if(t)kt=+t.dataset.t;else if(a)ka=+a.dataset.a;else if(b)kd=kd===+b.dataset.d?-1:+b.dataset.d;else return;kz();ev("zukan_count",{area:ka,dish:kd,form:kt})});
 })();
