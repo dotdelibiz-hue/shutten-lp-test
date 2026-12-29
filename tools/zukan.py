@@ -253,7 +253,7 @@ def index():
            ("食べもの以外のお店も呼べますか？", "射的などの縁日や雑貨のお店、ワークショップも呼べます。"),
            ("どの地域で呼べますか？", "関東全域と名古屋・静岡・山梨・福島に対応しています。")]
     title = f"キッチンカーと屋台の図鑑｜写真で選んで呼べる{N}店"
-    desc = f"呼べるキッチンカーと屋台を写真で選べる図鑑です。{"・".join(t[0] for t in TILES[:6])}など{N}店を1店ずつ紹介。{KAZU['list']:,}店以上の出店者リストから地域と品目でも探せます。"
+    desc = f"呼べるキッチンカーと屋台を写真で選べる図鑑です。{"・".join(t[0] for t in TILES[:6])}など{N}店を1店ずつ紹介。{KAZU['list']:,}店以上のつながりから地域と品目でも探せます。"
     url = BASE + "/kitchencar/"
     head = ld({"@type": "CollectionPage", "name": title, "description": desc, "url": url, "inLanguage": "ja", "datePublished": TODAY, "dateModified": TODAY, "publisher": ORG,
                "mainEntity": {"@type": "ItemList", "numberOfItems": N, "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": full(c), "url": f'{url}{c["id"]}/'} for i, c in enumerate(CARS)]}})
@@ -269,18 +269,18 @@ def index():
     bars = "".join(f'<li><button type="button" data-d="{k}" aria-pressed="false"><b>{kz["dishes"][k]}</b><i style="--v:{kz["m"][0][k][-1] / top:.3f}"></i><span>{kz["m"][0][k][-1]}</span></button></li>' for k in order)
     forms = "".join(f'<button type="button" class="pill" data-t="{k}" aria-pressed="{"false" if k else "true"}">{a}</button>' for k, a in enumerate(kz["forms"]))
     areas = '<button type="button" class="pill" data-a="-1" aria-pressed="true">全国</button>' + "".join(f'<button type="button" class="pill" data-a="{k}" aria-pressed="false">{a}</button>' for k, a in enumerate(kz["areas"]))
-    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><h1><img src="../img/zukan-title.svg" alt="キッチンカーと屋台の図鑑" width="600" height="402" fetchpriority="high"></h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["list"]:,}</b>店以上の出店者リスト</span></p></div><div class="sl" role="group" aria-label="お店の写真"><ul id="sl">{slides}</ul><button type="button" data-s="-1" aria-label="前のお店">←</button><button type="button" data-s="1" aria-label="次のお店">→</button></div><script>{MIX}zkMix("sl",6)</script></div><i class="awn" aria-hidden="true"></i></div>
+    body = f"""<main class="zk"><div class="top0"><div class="w"><div class="tt"><h1><img src="../img/zukan-title.svg" alt="キッチンカーと屋台の図鑑" width="600" height="402" fetchpriority="high"></h1><p class="ld">写真で見てそのまま呼べます。気になるお店の「呼びたい」を押すとまとめて相談できます。</p><p class="big"><span><b>{N}</b>店を写真で紹介</span><br><span><b>{kz["list"]:,}</b>店以上とつながり</span></p></div><div class="sl" role="group" aria-label="お店の写真"><ul id="sl">{slides}</ul><button type="button" data-s="-1" aria-label="前のお店">←</button><button type="button" data-s="1" aria-label="次のお店">→</button></div><script>{MIX}zkMix("sl",6)</script></div><i class="awn" aria-hidden="true"></i></div>
 <div class="w hub">
 <section><h2>ほしいものから選ぶ</h2><div class="tiles">{tiles}</div></section>
 <div class="flt" role="search"><input type="search" id="q" placeholder="料理や店の名前" aria-label="図鑑の中を探す"><select id="base" aria-label="拠点の都県"><option value="">拠点：全国</option>{bases}</select><div class="pills">{sizes}</div></div>
 <p class="cnt" aria-live="polite"><b id="cnt">{N}</b>店</p>
 <ul class="grid" id="grid">{cards}</ul><script>zkMix("grid",0)</script>
 <button type="button" class="pill ga" id="ga" hidden>{len(CARS)}店をすべて見る</button>
-<p class="none" id="none" hidden>写真で紹介しているお店にはまだいません。<a href="#kazu">{kz["list"]:,}店以上のリスト</a>から探せます。</p></div>
+<p class="none" id="none" hidden>写真で紹介しているお店にはまだいません。<a href="#kazu">{kz["list"]:,}店以上のお店</a>から探せます。</p></div>
 <section class="kz" id="kazu"><div class="w"><h2>{kz["list"]:,}店以上から地域と品目で探す</h2><p>図鑑に載っていないお店も呼べます。飲食も物販も縁日もまとめて数えています。</p>
 <div class="pills" role="group" aria-label="出店の形">{forms}</div>
 <div class="pills" role="group" aria-label="地域">{areas}</div>
-<div class="kg"><div><ul class="bars">{bars}</ul><button type="button" class="pill mb" id="mb">品目をすべて見る</button></div><div class="kr" aria-live="polite"><p id="kt">全国のお店</p><p class="kn"><b id="kn">{kz["list"]:,}</b><span id="ku">店以上</span></p><a class="call" id="kl" href="../contact.html">この条件で相談する</a><p class="cap" id="kc">{kz["asof"]}の出店者リスト</p></div></div></div></section>
+<div class="kg"><div><ul class="bars">{bars}</ul><button type="button" class="pill mb" id="mb">品目をすべて見る</button></div><div class="kr" aria-live="polite"><p id="kt">全国のお店</p><p class="kn"><b id="kn">{kz["list"]:,}</b><span id="ku">店以上</span></p><a class="call" id="kl" href="../contact.html">この条件で相談する</a><p class="cap" id="kc">{kz["asof"]}時点でつながりのあるお店</p></div></div></div></section>
 <div class="w"><section class="faq"><h2>よくある質問</h2>
 {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)}</section></div></main>
 <script type="application/json" id="kd">{json.dumps({k: kz[k] for k in ("areas", "all", "dishes", "forms", "m")}, ensure_ascii=False, separators=(",", ":"))}</script>
