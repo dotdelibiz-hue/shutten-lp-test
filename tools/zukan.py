@@ -198,6 +198,8 @@ def detail(c):
     shot = c["shots"][0] if c["shots"] else [ph[-1][0], ph[-1][1]] if ph else gal[0]
     intro = "".join(f"<p>{E(t)}</p>" for t in c["intro"])
     look = "".join(f"<div><h3>{E(a)}</h3><p>{E(b)}</p></div>" for a, b in c["look"])
+    band = f'''<section class="band"><div class="w"><h2>呼びたくなる理由</h2><div class="look">{look}</div><p class="fit"><b>こんな会場に</b>{E(c["fit"])}</p></div></section>
+''' if c["look"] else ""
     ev = ""
     if c["events"]:
         ev = '<section class="blk"><h2>これまでに出たイベント</h2><ol class="log">' + "".join(f"<li><time>{E(a)}</time><span>{E(b)}</span></li>" for a, b in c["events"]) + "</ol></section>"
@@ -221,8 +223,7 @@ def detail(c):
 <div class="w">
 <section class="blk intro{" solo" if one else ""}"><div class="tx">{intro}</div>{"" if one else f'<figure>{zoom(up, cid, shot[0], shot[1], at[shot[0]])}<figcaption>{E(shot[1])}</figcaption></figure>'}</section>
 <section class="blk"><h2>{E(nm)}{"で買えるもの" if c["kind"][0] == "物販" else "で遊べるもの" if play else "の飲みものと料理" if c["kind"][0] == "飲み物" else "で食べられるもの"}</h2>{sig}{dish}{more}{also}</section></div>
-<section class="band"><div class="w"><h2>呼びたくなる理由</h2><div class="look">{look}</div><p class="fit"><b>こんな会場に</b>{E(c["fit"])}</p></div></section>
-<div class="w">
+{band}<div class="w">
 <section class="blk"><h2>会場に置いたときの広さ</h2>{lot(c)}</section>
 <div class="cols{"" if ev else " solo"}"><section class="blk"><h2>基本情報</h2><dl class="info">{info}</dl></section>{ev}</div>
 <section class="blk"><h2>席やテントもまとめて頼めます</h2><p>旅マルを運営しているのはイベント会社です。座る場所や雨よけの用意から企画と当日の運営まで引き受けています。</p>
